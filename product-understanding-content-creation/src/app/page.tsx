@@ -25,7 +25,7 @@ export default function HomePage() {
       </div>
     </div></section>
 
-    <section className="section section-white"><div className="container"><SectionHeading eyebrow="THE CHALLENGE" title={<>จุดเริ่มต้นของการทำงาน<br />คุณได้รับข้อมูลมาแค่นี้... ก็เริ่มทำความเข้าใจได้</>} description="การได้รับข้อมูลสินค้า ไม่ได้หมายความว่าเราจะเข้าใจผลิตภัณฑ์มากพอที่จะนำไปสื่อสารได้ทันที" />
+    <section className="section section-white"><div className="container"><SectionHeading eyebrow="THE STARTING POINT" title={<>จุดเริ่มต้นของการทำงาน<br />คุณได้รับข้อมูลมาแค่นี้... ก็เริ่มทำความเข้าใจได้</>} description="เป็นเรื่องปกติที่ข้อมูลตั้งต้นจะมีจำกัด แต่เราค่อย ๆ แกะโจทย์จากสิ่งที่มี เพื่อนำไปสื่อสารให้คนอื่นเข้าใจได้จริง" />
       <div className="problem-grid">
         {[
           ["1 / INFORMATION", "มีเพียงชื่อสินค้า และความสามารถเบื้องต้นของผลิตภัณฑ์", "ได้รับข้อมูลตั้งต้นมาเพียงบางส่วน ทำให้ยังไม่เห็นภาพรวมของการทำงานทั้งหมด"],
