@@ -1,0 +1,62 @@
+import Link from "next/link";
+import SectionHeading from "@/components/SectionHeading";
+import ProductCard from "@/components/ProductCard";
+import ProcessDiagram from "@/components/ProcessDiagram";
+import ResourceCard from "@/components/ResourceCard";
+import { products } from "@/data/products";
+import { resources } from "@/data/resources";
+import { site } from "@/lib/site";
+
+export default function HomePage() {
+  const jsonLd = { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, description: site.description };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <section className="hero"><div className="container hero-grid">
+      <div className="hero-copy"><div className="eyebrow">A BETTER WAY TO UNDERSTAND PRODUCTS</div><h1>Understand What You Sell.<br /><span>Create Content</span><br />That Matters.</h1>
+        <p>เข้าใจผลิตภัณฑ์ให้มากกว่ารายการ Feature เรียนรู้วิธีคิด วิเคราะห์ และเปลี่ยนข้อมูลที่ซับซ้อนให้กลายเป็นเนื้อหาที่สื่อสารกับลูกค้าได้จริง</p>
+        <div className="hero-actions"><Link className="button button-primary" href="/products">Explore Learning Frameworks ↗</Link><Link className="button button-outline" href="/resources">Explore Free Resources</Link></div>
+        <div className="hero-note">THINK CLEARLY · UNDERSTAND DEEPLY · CREATE PURPOSEFULLY</div>
+      </div>
+      <div className="hero-visual"><div className="visual-label">THE PRODUCT UNDERSTANDING PROCESS</div>
+        <div className="flow-box"><strong>01 / Technical Information</strong><span>Features · Functions · Product Data</span></div><div className="flow-arrow">↓</div>
+        <div className="flow-box highlight"><strong>02 / Product Understanding</strong><span>Context · Discovery · Business Value</span></div><div className="flow-arrow">↓</div>
+        <div className="flow-box"><strong>03 / Marketing Content</strong><span>Blog · Social · Video · Communication</span></div>
+        <div className="visual-foot"><span>FROM INFORMATION TO UNDERSTANDING</span><span>01 — 03</span></div>
+      </div>
+    </div></section>
+
+    <section className="section section-white"><div className="container"><SectionHeading eyebrow="THE CHALLENGE" title={<>You Have the Information.<br />But Do You Understand the Product?</>} description="การได้รับข้อมูลสินค้า ไม่ได้หมายความว่าเราจะเข้าใจผลิตภัณฑ์มากพอที่จะนำไปสื่อสารได้ทันที" />
+      <div className="problem-grid">
+        {[
+          ["01 / INFORMATION", "มีเพียงชื่อสินค้าและ Feature", "ได้รับข้อมูลเบื้องต้น แต่ยังไม่เห็นภาพการทำงานของผลิตภัณฑ์"],
+          ["02 / FUNCTION", "ไม่เข้าใจว่าระบบทำงานอย่างไร", "อ่านรายละเอียดทางเทคนิคแล้ว แต่ยังอธิบายให้คนอื่นเข้าใจไม่ได้"],
+          ["03 / DISCOVERY", "ไม่รู้ว่าควรถามอะไรเพิ่มเติม", "ไม่แน่ใจว่าข้อมูลส่วนไหนยังขาด และควรสอบถามใคร"],
+          ["04 / VALUE", "ไม่เห็นคุณค่าที่ลูกค้าจะได้รับ", "รู้ว่าระบบทำอะไรได้ แต่ยังตอบไม่ได้ว่าช่วยผู้ใช้เรื่องใด"],
+          ["05 / CREATION", "เริ่มเขียน Content ได้ยาก", "ข้อมูลยังไม่ชัด ทำให้การคิดประเด็นและสื่อสารไม่ต่อเนื่อง"],
+          ["THE OPPORTUNITY", "เริ่มจากการเข้าใจ ก่อนลงมือสร้าง", "เปลี่ยนกระบวนการทำงานให้มีขั้นตอนและตรวจสอบได้"]
+        ].map(([n, title, desc]) => <div className="problem-item" key={n}><div className="number">{n}</div><h3>{title}</h3><p>{desc}</p></div>)}
+      </div>
+    </div></section>
+
+    <section className="section section-dark"><div className="container"><SectionHeading light eyebrow="OUR APPROACH" title="From Information to Understanding" description="กระบวนการ 5 ขั้นตอน ตั้งแต่รับข้อมูลไปจนถึงการพัฒนาเป็นเนื้อหาทางการตลาด" /><ProcessDiagram /></div></section>
+
+    <section className="section section-white"><div className="container"><SectionHeading eyebrow="DIGITAL PRODUCTS" title="Tools for Better Product Understanding" description="คู่มือและ Framework ที่ช่วยให้การทำความเข้าใจผลิตภัณฑ์เป็นกระบวนการที่นำไปใช้ได้จริง" />
+      <div className="product-grid">{products.map(p => <ProductCard key={p.slug} product={p} />)}</div>
+      <div className="center-action"><Link className="button button-outline" href="/products">View All Products →</Link></div>
+    </div></section>
+
+    <section className="section"><div className="container"><SectionHeading eyebrow="FEATURE TO VALUE" title={<>Don't Just Repeat Features.<br />Understand Their Value.</>} description="ข้อมูลทางเทคนิคเป็นจุดเริ่มต้น แต่การสื่อสารที่ดีต้องอธิบายให้เห็นบริบทและประโยชน์ที่เกี่ยวข้องกับผู้ใช้" />
+      <div className="compare-grid"><div className="compare-panel"><label>BEFORE / TECHNICAL FEATURE</label><h3>Real-time Inventory Tracking</h3><p>ระบบบันทึกและปรับปรุงข้อมูลสินค้าคงเหลือเมื่อมีรายการเคลื่อนไหว</p></div><div className="compare-panel after"><label>AFTER / BUSINESS VALUE</label><h3>Understand What It Means for the Business</h3><p>ช่วยให้ธุรกิจติดตามสถานะสินค้าคงเหลือจากรายการเคลื่อนไหว ลดความล่าช้าในการตรวจสอบข้อมูล และช่วยให้ทีมงานมีข้อมูลประกอบการตัดสินใจ</p></div></div>
+    </div></section>
+
+    <section className="section section-dark"><div className="container"><SectionHeading light eyebrow="WHO IT'S FOR" title="For People Who Turn Products into Stories." description="สำหรับผู้ที่ต้องทำความเข้าใจผลิตภัณฑ์และถ่ายทอดข้อมูลให้กลุ่มเป้าหมายเข้าใจ" />
+      <div className="audience-grid">{["Marketing Professionals","Content Creators","Product Marketing","SaaS Businesses","Marketing Freelancers","Marketing Teams"].map((x,i)=><div className="audience-item" key={x}>0{i+1} — {x}</div>)}</div>
+    </div></section>
+
+    <section className="section section-white"><div className="container"><SectionHeading eyebrow="START FOR FREE" title="Start Understanding Products Better." description="เริ่มต้นจากเครื่องมือพื้นฐานสำหรับรวบรวมและจัดระเบียบข้อมูลผลิตภัณฑ์" />
+      <div className="resource-grid">{resources.map((r,i)=><ResourceCard key={r.title} {...r} index={i} />)}</div>
+      <div className="center-action"><Link className="button button-primary" href="/resources">Explore Free Resources →</Link></div>
+    </div></section>
+    <section className="cta-section"><div className="container"><div className="eyebrow">MAKE YOUR NEXT STEP COUNT</div><h2>Better Content Starts with Better Understanding.</h2><p>Build your product knowledge. Improve your thinking process. Create content with purpose.</p><Link className="button button-primary" href="/products">Explore Our Products ↗</Link></div></section>
+  </>;
+}

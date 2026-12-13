@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import SectionHeading from "@/components/SectionHeading";
+export const metadata: Metadata = { title: "About", description: "The thinking behind Product Understanding & Content Creation." };
+export default function AboutPage() {
+  return <><section className="page-hero"><div className="container"><div className="eyebrow">ABOUT THE BRAND</div><h1>Better Marketing<br />Starts with Better Understanding.</h1><p>เราเชื่อว่าการสร้างเนื้อหาที่ดีเริ่มต้นจากการเข้าใจสิ่งที่เรากำลังสื่อสาร</p></div></section>
+    <section className="section section-white"><div className="container about-grid"><div className="about-copy"><div className="eyebrow">OUR BELIEF</div><h2>Understanding Comes Before Creating.</h2><p>Product Understanding &amp; Content Creation เกิดจากแนวคิดที่ว่าการสร้างเนื้อหาทางการตลาดที่ดีไม่ได้เริ่มต้นจากการเขียน แต่เริ่มต้นจากการทำความเข้าใจสิ่งที่เรากำลังสื่อสาร</p><p>โดยเฉพาะผลิตภัณฑ์ที่มีรายละเอียดทางเทคนิค เช่น Software, Technology, Data และ AI ซึ่งผู้ทำการตลาดจำเป็นต้องทำความเข้าใจมากกว่าชื่อสินค้าและรายการความสามารถ</p><p>เราจึงพัฒนาแนวทางการเรียนรู้ที่ช่วยให้ผู้ทำงานสามารถรวบรวมข้อมูล ตั้งคำถาม วิเคราะห์ และเปลี่ยนความเข้าใจให้กลายเป็นเนื้อหาที่มีความหมาย</p></div><div className="about-art"><small>OUR PRINCIPLE / 001</small><strong>Don't start with the content.<br />Start with understanding.</strong><small>UNDERSTAND · ANALYZE · COMMUNICATE</small></div></div></section>
+    <section className="section"><div className="container"><SectionHeading eyebrow="OUR VALUES" title="How We Think." /><div className="problem-grid">{[["01","Clarity","Make complex information easier to understand."],["02","Practicality","Focus on processes people can put into practice."],["03","Thoughtful Creation","Create from understanding, not assumptions."]].map(([n,t,d])=><div className="problem-item" key={n}><div className="number">{n}</div><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
+  </>;
+}
